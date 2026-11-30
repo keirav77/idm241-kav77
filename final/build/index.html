@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Website</title>    
+        <link rel="stylesheet" href="styles/style.css">
+<title>IDM241: Final Build</title>
+    </head>
+    <body>
+<main class="main-grid">
+<h1>Final Build</h1>
+    <div class="stage">
+        <div class="panel">
+           <h2>Star Button</h2>
+            <div class="file-container"> 
+            <h2>My Drive</h2>
+            <div class="file">
+                <div class="file-info">
+                <img src="uploads/googledocs.png" alt="Google docs png">
+                <span>English Final Project Notes</span>
+                <span class="mini-star">★</span>
+            </div>
+              <button class="star" onclick="toggleStar(this)">&#9734</button> 
+         </div>
+         <div class="file">
+                <div class="file-info">
+                <img src="uploads/googlesheets.png" alt="Google sheets png">
+                <span>Work Schedule</span>
+                <span class="mini-star">★</span>
+            </div>
+              <button class="star" onclick="toggleStar(this)">&#9734</button> 
+         </div>
+         <div class="file">
+                <div class="file-info">
+                <img src="uploads/google-Slides.png" alt="Google slides png">
+                <span>Case Study Presentation</span>
+                <span class="mini-star">★</span>
+            </div>
+              <button class="star" onclick="toggleStar(this)">&#9734</button> 
+         </div>
+        </div>
+
+
+
+
+        <!--Share button-->
+        <h2>Share Button</h2>
+        <div class="file-container"> 
+            <h2>My Drive</h2>
+            
+            <div class="file">
+                <div class="file-info">
+                <img src="uploads/googledocs.png" alt="Google docs png">
+                <span>English Final Project Notes</span>
+                <span class="mini-star">★</span>
+            </div>
+            <div class="file-buttons">
+              <button class="star" onclick="toggleStar(this)">&#9734</button> 
+              <button class="share" onclick="openShare(this)">↗</button>
+         </div>
+        </div>
+         <div class="file">
+                <div class="file-info">
+                <img src="uploads/googlesheets.png" alt="Google sheets png">
+                <span>Work Schedule</span>
+                <span class="mini-star">★</span>
+            </div>
+            <div class="file-buttons">      
+              <button class="star" onclick="toggleStar(this)">&#9734</button> 
+              <button class="share" onclick="openShare(this)">↗</button>
+         </div>
+        </div>
+         
+        <div class="file">
+                <div class="file-info">
+                <img src="uploads/google-Slides.png" alt="Google slides png">
+                <span>Case Study Presentation</span>
+                <span class="mini-star">★</span>
+            </div>
+            <div class="file-buttons">
+            <button class="star" onclick="toggleStar(this)">&#9734</button>
+            <button class="share" onclick="openShare(this)">↗</button> 
+         </div>
+        </div>
+        <div class="share-popup" id="sharePopup">
+
+    <div class="share-header">
+        <h3>Share file</h3>
+        <button onclick="closeShare()">×</button>
+    </div>
+
+    <p id="shareFileName">File name</p>
+
+    <p>Anyone with the link can view</p>
+
+    <div class="copy-area">
+        <input type="text" id="shareLink" readonly>
+        <button onclick="copyLink()">Copy link</button>
+    </div>
+
+    <p id="copyMessage"></p>
+
+</div>
+    </div>
+    
+    </div>
+
+
+        </main>
+        <script src="script.js"></script>
+    </body>
+</html>
+      

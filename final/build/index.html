@@ -247,37 +247,39 @@
 
 
 <!-- SHARE BUTTON -->
-<section class="notes panel">
+<section class="notes-panel">
     <h2>Share Button</h2>
 
     <h3>Triggers</h3>
     <ul>
-        <li>Click ON:
-            <ul>
-                <li>User clicks the share icon next to a file</li>
-            </ul>
-        </li>
-        <li>Click OFF:
-            <ul>
-                <li>User clicks the X button in the sharing popup</li>
-            </ul>
-        </li>
-    </ul>
-
+        <li>Hover ON</li>
+        <li>Hover OFF</li>
+        <li>Click ON</li>
+        <li>Click OFF</li>
+</ul>
     <h3>Rules</h3>
+    <li>Hover ON:
+            <ul>
+                <li>Share button background changes to light gray</li>
+                <li>Cursor changes to a pointer</li>
+            </ul>
+        </li>
+        <li>Hover OFF:
+            <ul>
+                <li>Button background returns to transparent</li>
+                <li>Cursor returns to the default arrow</li>
+            </ul>
     <ul>
         <li>Click ON:
             <ul>
-                <li>System identifies the selected file</li>
-                <li>Popup displays the selected file name</li>
-                <li>Link field updates based on the selected file</li>
-                <li>Sharing popup becomes visible</li>
+             <li>Sharing popup fades into view</li>
+                <li>Selected file name appears in the popup</li>
+                <li>URL field and Copy Link button become visible</li>
             </ul>
         </li>
         <li>Click OFF:
             <ul>
                 <li>Sharing popup closes</li>
-                <li>User returns to the file list</li>
             </ul>
         </li>
     </ul>
@@ -323,22 +325,36 @@
 
     <h3>Triggers</h3>
     <ul>
-        <li>Click ON:
-            <ul>
-                <li>User clicks the Copy Link button</li>
-                <li>Click initiates the clipboard copy action</li>
-            </ul>
-        </li>
-    </ul>
+        <li>Hover ON</li>
+        <li>Hover OFF</li>
+        <li>Click ON</li>
+        <li>Click OFF</li>
+</ul>
 
     <h3>Rules</h3>
     <ul>
+        <li>Hover ON:
+            <ul>
+                <li>Button background changes to a darker blue</li>
+                <li>Cursor changes to a pointer</li>
+            </ul>
+        </li>
+        <li>Hover OFF:
+            <ul>
+                <li>Button returns to its original blue</li>
+                <li>Cursor returns to the default arrow</li>
+            </ul>
+        </li>
         <li>Click ON:
             <ul>
-                <li>System selects the URL displayed in the input field</li>
-                <li>Browser attempts to copy the URL to the clipboard</li>
-                <li>After a successful copy, button text changes to "Copied!"</li>
-                <li>Button background changes from blue to green</li>
+                <li>Button changes from blue to green</li>
+                <li>Button label changes to "Copied!"</li>
+                <li>Confirmation message appears saying "Link copied!"</li>
+            </ul>
+        </li>
+         <li>Click OFF:
+            <ul>
+                <li>None</li>
             </ul>
         </li>
     </ul>
@@ -362,6 +378,11 @@
                 <li>Button changes from blue to green</li>
                 <li>Button label changes to "Copied!"</li>
                 <li>Confirmation message appears saying "Link copied!"</li>
+            </ul>
+        </li>
+        <li>Click OFF:
+            <ul>
+                <li>None</li>
             </ul>
         </li>
     </ul>

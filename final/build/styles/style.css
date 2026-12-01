@@ -461,3 +461,15 @@ body{
         width: 100%;
     }
 }
+.notes{
+    font-family: 'Google Sans';
+    padding: 20px;
+}
+ul{
+    font-family: 'Google Sans';
+}
+.notes-panel{
+    font-family:'Google Sans';
+    padding: 20px;
+    margin: 10px;
+}

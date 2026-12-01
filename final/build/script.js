@@ -50,15 +50,28 @@ function closeShare() {
 
 // Copy the link
 function copyLink() {
-
     let link = document.getElementById("shareLink");
+    let message = document.getElementById("copyMessage");
 
     navigator.clipboard.writeText(link.value)
         .then(function() {
-            document.getElementById("copyMessage").textContent = "Link copied!";
+            message.textContent = "✓ Link copied!";
+            message.classList.add("show");
         })
         .catch(function() {
-            document.getElementById("copyMessage").textContent = "Could not copy link.";
+            message.textContent = "Could not copy link.";
+            message.classList.add("show");
         });
+}
+function copyQuickLink() {
+    let link = document.getElementById("quickLink");
+    let message = document.getElementById("quickCopyMessage");
 
+    link.select();
+    link.setSelectionRange(0, 99999);
+
+    document.execCommand("copy");
+
+    message.textContent = "✓ Link copied!";
+    message.classList.add("show");
 }

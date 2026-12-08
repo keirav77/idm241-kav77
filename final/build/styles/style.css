@@ -61,7 +61,12 @@ body{
 
 .panel {
     width: 100%;
-    margin: 30px auto;
+    margin: 0 auto;
+}
+.stage {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
 }
 
 /* File */
@@ -72,32 +77,42 @@ body{
      background-color: white;
     padding: 15px 18px;
      margin: 0;
+     max-width: none;
      gap:20px;
+     min-height:75px;
     border-radius: 0;
     border-bottom: 1px solid var(--outline);
     transition: background-color 0.5s ease;
-    }
+}
+.file:hover {
+    background-color: var(--outline);
+}
   .file:last-child {
     border-bottom: none;
 }  
 .file-container {
-    max-width: 900px;
+    width: 100%;
     margin: 0 auto;
     background-color: white;
-    padding: 20px;
-    border-radius: 16px;
+    padding: 10px;
+    border-radius: 10px;
+}
+.file-container h2 {
+    font-size: 28px;
+    font-weight: 400;
+    margin: 15px 0 35px;
 }
 /*icons */
 .file-info {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
     min-width: 0;
 }
 
 .file-info img {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -120,6 +135,18 @@ body{
 }
 
 
+.file-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 175px 75px;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #dadce0;
+    color: #5f6368;
+    font-size: 14px;
+    font-weight: 500;
+}
+
 
 /*Star button */
 .star {
@@ -128,6 +155,7 @@ body{
     border-radius: 50%;
     font-size: 25px;
     color:var(--line2);
+    flex-shrink: 0;
     cursor: pointer;
     transition: color 0.5s, transform 0.5s, background-color 0.5s;
 }
@@ -181,13 +209,10 @@ body{
 }
 
 
-
-
-
-
 .share {
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
     border: none;
     border-radius: 50%;
     background: none;

@@ -2,13 +2,12 @@ function toggleStar(button) {
     let file = button.parentElement;
     let isStarred = button.classList.contains("active");
 
- if (button.classList.contains("active")){
+ if (isStarred) {
  button.classList.remove("active");
         file.classList.remove("starred");
         button.innerHTML = "☆";
 
  }
-
  else{
     button.classList.add("active");
     file.classList.add("starred");
@@ -24,6 +23,9 @@ button.classList.remove("pop");
     button.classList.add("pop");
     file.classList.add("flash");
 }
+
+
+//Share button//
 function openShare(button) {
 
     let file = button.closest(".file");
@@ -42,11 +44,14 @@ function openShare(button) {
 
 // Close the share popup
 function closeShare() {
-
     document.getElementById("sharePopup").classList.remove("show");
+ 
+    let popup = document.getElementById("sharePopup");
+    let message = document.getElementById("copyMessage");
 
+    popup.classList.remove("show");
+    message.classList.remove("show");
 }
-
 
 // Copy the link
 function copyLink() {
@@ -62,16 +67,4 @@ function copyLink() {
             message.textContent = "Could not copy link.";
             message.classList.add("show");
         });
-}
-function copyQuickLink() {
-    let link = document.getElementById("quickLink");
-    let message = document.getElementById("quickCopyMessage");
-
-    link.select();
-    link.setSelectionRange(0, 99999);
-
-    document.execCommand("copy");
-
-    message.textContent = "✓ Link copied!";
-    message.classList.add("show");
 }

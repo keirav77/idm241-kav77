@@ -5,46 +5,68 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>My Website</title>    
         <link rel="stylesheet" href="styles/style.css">
-<title>IDM241: Final Build</title>
+<title>Google Drive Final Build</title>
     </head>
     <body>
-<main class="main-grid">
-<h1>Final Build</h1>
+
+    <main class="main-grid">
+
+    <h1>Google Drive Files Final Build</h1>
+
     <div class="stage">
-        <div class="panel">
-           <h2>Star Button</h2>
+       
+        <section class="panel">
+
             <div class="file-container"> 
-            <h2>My Drive</h2>
+            <h2>My Files</h2>
+            
+              <div class="file-header">
+                    <span>File Name</span>
+                    <span>Date Modified</span>
+                    <span>Actions</span>
+            </div>
             <div class="file">
                 <div class="file-info">
                 <img src="uploads/googledocs.png" alt="Google docs png">
                 <span>English Final Project Notes</span>
-                <span class="mini-star">★</span>
+                <!--<span class="mini-star">★</span> !-->
             </div>
+            <span class="file-date">August 26th, 2026</span>
+
+
+            <div class="file-buttons">    
               <button class="star" onclick="toggleStar(this)">&#9734</button> 
-         </div>
+                 <button class="share" onclick="openShare(this)">↗</button>
+            </div>
+            </div>
+
          <div class="file">
                 <div class="file-info">
                 <img src="uploads/googlesheets.png" alt="Google sheets png">
-                <span>Work Schedule</span>
-                <span class="mini-star">★</span>
+                <span>2027 Upcoming Work Schedule</span>
             </div>
-              <button class="star" onclick="toggleStar(this)">&#9734</button> 
-         </div>
+             <span class="file-date">December 3rd, 2026</span>
+            <div class="file-buttons">
+                <button class="star" onclick="toggleStar(this)">&#9734</button> 
+                <button class="share" onclick="openShare(this)">↗</button>
+           </div>
+            </div>
+
          <div class="file">
                 <div class="file-info">
                 <img src="uploads/google-Slides.png" alt="Google slides png">
-                <span>Case Study Presentation</span>
-                <span class="mini-star">★</span>
+                <span>Case Study Presentation-KAMI</span>
             </div>
-              <button class="star" onclick="toggleStar(this)">&#9734</button> 
-         </div>
+            <span class="file-date">November 20th, 2026</span>
+                  <div class="file-buttons">
+                      <button class="star" onclick="toggleStar(this)">&#9734</button> 
+                      <button class="share" onclick="openShare(this)">↗</button>
+            </div>
+            </div>
         </div>
 
-
-
-
-        <!--Share button-->
+        <!----------------------------THIS IS MY OLD CODE- BEFORE CORRECTIONS, I wasnt sure if deleting it was going to be the best idea first-------------------
+        Share button-
         <h2>Share Button</h2>
         <div class="file-container"> 
             <h2>My Drive</h2>
@@ -82,8 +104,9 @@
             <button class="star" onclick="toggleStar(this)">&#9734</button>
             <button class="share" onclick="openShare(this)">↗</button> 
          </div>
-        </div>
-        <div class="share-popup" id="sharePopup">
+        </div> !-->
+
+    <div class="share-popup" id="sharePopup">
 
     <div class="share-header">
         <h3>Share file</h3>
@@ -98,11 +121,11 @@
         <input type="text" id="shareLink" readonly>
         <button onclick="copyLink()">Copy link</button>
     </div>
-
     <p id="copyMessage"></p>
 
 </div>
 </div>
+      <!--This is also code before correction, this is my code for the share modual that stays open, however we decided to make them all one section instead
        <h2>3. Copy Link Button</h2>
 
 <div class="copy-link-card">
@@ -131,12 +154,9 @@
 
     <p id="quickCopyMessage"></p>
 </div>     
-  
+</section> 
 
 
-
-
-<!---
     <div class="share-popup show">
 
         <div class="share-header">
@@ -161,16 +181,17 @@
         <p id="demoMessage"></p>
 
     </div>
-
+!-->
 </section>
-  
-  --> 
+    </main>
+
 <a href="https://drive.google.com/drive/home?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto" target="_blank">Link to Google Drive</a>
         </div>
         <section class="notes">
-         <h2>Star Button</h2>
 
-    <h3>Triggers</h3>
+<h2>Star Button</h2>
+
+        <h3>Triggers</h3>
     <ul>
         <li>Hover ON</li> 
         <li>Hover OFF</li>
@@ -181,28 +202,30 @@
     <ul>
          <li>Hover ON:
         <ul>
-            <li>Star button background changes to light gray circle</li>
-            <li>Cursor changes to a pointer</li>
+            <li>Star button blank background changes to light gray circle</li>
+            <li>Cursor changes to pointer</li>
         </ul>
          </li>
           <li>Hover OFF:
         <ul>
-            <li>Star button background returns to transparent</li>
-            <li>Cursor returns to the default arrow</li>
+            <li>Star button background returns to no background</li>
+            <li>Cursor returns to the arrow</li>
         </ul>
     </li>
         <li>Click ON:
             <ul>
                 <li>Star changes from outlined to filled yellow</li>
                 <li>File switches to the starred state</li>
-                <li>Small yellow star indicator appears next to the file name</li>
+                <li>Star pops by getting bigger and bounces back to normal size after being clicked.</li>
+                <li>Grey outline disappears</li>
             </ul>
         </li>
         <li>Click OFF:
             <ul>
-                <li>Star changes from a yellow filled to grey outlined</li>
+                <li>Star changes from a yellow fill to a grey outline with no fill color</li>
                 <li>File switches back to the nonstared state</li>
-                <li>Small star indicator disappears</li>
+                <li>Star pops by getting bigger and then bounces back to normal size but with a grey outline and no fill</li>
+                <li>Grey outline reappears</li>
             </ul>
         </li>
     </ul>
@@ -223,16 +246,18 @@
         </li>
         <li>Click ON:
             <ul>
-                 <li>Star changes from outlined to filled yellow</li>
-             <li>File switches to the starred state</li>
-                <li>Small yellow star indicator appears next to the file name</li>
+                <li>Star changes from outlined to filled yellow</li>
+                <li>File switches to the starred state</li>
+                <li>Star pops by getting bigger and bounces back to normal size after being clicked.</li>
+                <li>Grey outline disappears</li>
             </ul>
         </li>
         <li>Click OFF:
             <ul>
-                <li>Star changes from a yellow filled to grey outlined</li>
-                <li>Animation plays again</li>
-                <li>File background briefly flashes</li>
+                 <li>Star changes from a yellow fill to a grey outline with no fill color</li>
+                <li>File switches back to the nonstared state</li>
+                <li>Star pops by getting bigger and then bounces back to normal size but with a grey outline and no fill</li>
+                <li>Grey outline reappears</li>
             </ul>
         </li>
     </ul>
@@ -260,7 +285,7 @@
     <h3>Rules</h3>
     <li>Hover ON:
             <ul>
-                <li>Share button background changes to light gray</li>
+                <li>Share button background changes to light gray circle</li>
                 <li>Cursor changes to a pointer</li>
             </ul>
         </li>
@@ -272,14 +297,14 @@
     <ul>
         <li>Click ON:
             <ul>
-             <li>Sharing popup fades into view</li>
+                <li>Sharing popup fades into view</li>
                 <li>Selected file name appears in the popup</li>
                 <li>URL field and Copy Link button become visible</li>
             </ul>
         </li>
         <li>Click OFF:
             <ul>
-                <li>Sharing popup closes</li>
+                <li>Share popup fades out of view</li>
             </ul>
         </li>
     </ul>
@@ -300,14 +325,14 @@
         </li>
         <li>Click ON:
             <ul>
-                <li>Sharing popup fades into view</li>
+               <li>Sharing popup fades into view</li>
                 <li>Selected file name appears in the popup</li>
                 <li>URL field and Copy Link button become visible</li>
             </ul>
         </li>
         <li>Click OFF:
             <ul>
-                <li>Sharing popup fades out of view</li>
+                <li>Share popup fades out of view</li>
             </ul>
         </li>
     </ul>
@@ -347,14 +372,14 @@
         </li>
         <li>Click ON:
             <ul>
-                <li>Button changes from blue to green</li>
                 <li>Button label changes to "Copied!"</li>
                 <li>Confirmation message appears saying "Link copied!"</li>
             </ul>
         </li>
          <li>Click OFF:
             <ul>
-                <li>None</li>
+                <li>After user clicks the X the menu disappears</li>
+                <li>Copy confirmation fades out</li>
             </ul>
         </li>
     </ul>
@@ -375,14 +400,14 @@
         </li>
         <li>Click ON:
             <ul>
-                <li>Button changes from blue to green</li>
-                <li>Button label changes to "Copied!"</li>
+                 <li>Button label changes to "Copied!"</li>
                 <li>Confirmation message appears saying "Link copied!"</li>
             </ul>
         </li>
         <li>Click OFF:
             <ul>
-                <li>None</li>
+              <li>After user clicks the X the menu disappears</li>
+                <li>Copy confirmation fades out</li>
             </ul>
         </li>
     </ul>

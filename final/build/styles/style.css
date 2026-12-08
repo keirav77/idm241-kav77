@@ -7,7 +7,8 @@
     --outline:#e1e3e1;
     --blue:#0b57d0;
     --blue-hover: #0842a0;
-    --font-family:'Google-Sans'
+    --font-family:'Google-Sans';
+    --copy-message:#188038;
 
 }
 @font-face {
@@ -34,80 +35,51 @@
     font-weight: 700;
     font-style: normal;
 }
-*{box-sizing: border-box}
+
+*{box-sizing: border-box
+}
+
 h1{
     font-family: 'Google Sans';
     font-weight: 500;
+     text-align: center;
+    margin-bottom: 35px;
 }
 h2 {
     font-family: 'Google Sans';
     max-width: 900px;
-    margin: 0 auto 25px;
+    margin: 0 0 25px;
     font-size: 24px;
     font-weight: 400;
 }
 body{
     background-color: var(--background);
+    margin: 0;
+    padding: 30px;
+    font-family:'Google Sans';
 }
+
 .panel {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto auto;
-    gap: 15px 25px;
-    max-width: 1200px;
+    width: 100%;
     margin: 30px auto;
-    align-items: start;
-}
-
-/* STAR BUTTON */
-/*Asked ai how to help me center within the divs aand it told me i could use the nth-child */
-.panel > h2:nth-child(1) {
-    grid-column: 1;
-    grid-row: 1;
-    text-align: center;
-}
-
-.panel > .file-container:nth-child(2) {
-    grid-column: 1;
-    grid-row: 2;
-}
-
-/* SHARE BUTTON */
-.panel > h2:nth-child(3) {
-    grid-column: 2;
-    grid-row: 1;
-    text-align: center;
-}
-
-.panel > .file-container:nth-child(4) {
-    grid-column: 2;
-    grid-row: 2;
-}
-
-/* COPY LINK BUTTON */
-.panel > h2:nth-child(5) {
-    grid-column: 3;
-    grid-row: 1;
-    text-align: center;
-}
-
-.panel > .copy-link-card {
-    grid-column: 3;
-    grid-row: 2;
 }
 
 /* File */
 .file {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 150px 100px;
     align-items: center;
      background-color: white;
-    padding: 15px 20px;
-     margin: 10px auto;
-    max-width: 500px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-        }
+    padding: 15px 18px;
+     margin: 0;
+     gap:20px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--outline);
+    transition: background-color 0.5s ease;
+    }
+  .file:last-child {
+    border-bottom: none;
+}  
 .file-container {
     max-width: 900px;
     margin: 0 auto;
@@ -115,36 +87,69 @@ body{
     padding: 20px;
     border-radius: 16px;
 }
+/*icons */
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.file-info img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.file-info span{
+    font-size: 16px;
+    color: #202124;
+    font-family: 'Google Sans';
+}
+.file-date{
+      font-size: 13px;
+    color: #5f6368;
+    white-space: nowrap;
+}
+
+.file-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+
 
 /*Star button */
 .star {
     background: none;
     border: none;
+    border-radius: 50%;
     font-size: 25px;
-    color: #777;
+    color:var(--line2);
     cursor: pointer;
-    transition: color 0.5s, transform 0.5s;
+    transition: color 0.5s, transform 0.5s, background-color 0.5s;
 }
 .star:hover{
     background-color: var(--background);
-    border-radius:50%;
 }
 .star.active {
     color: #fbbc04;
     transform: scale(1.15);
 }
-
+/*
 .mini-star {
     color: #fbbc04;
     opacity: 0;
     transform: scale(0.5);
     transition: opacity 0.5s, transform 0.5s;
 }
-
 .file.starred .mini-star {
     opacity: 1;
     transform: scale(1);
 }
+ */
 
 /*  animation */
 .star.pop {
@@ -164,62 +169,21 @@ body{
     }
 }
 .file.flash{
-    animation: flash 0.9s ease;
+    animation: flash 0.6s ease;
 }
 @keyframes flash{
     0% {
         background-color: #ffefb1;
     }
-    90%{
-        background-color:var(--background)
+    100%{
+        background-color: #ffefb1;
     }
 }
 
 
-/*icons */
-.file-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
 
-.file-info img {
-    width: 28px;
-    height: 28px;
-    object-fit: contain;
-}
-.file-info span{
-    font-size: 16px;
-    color: #202124;
-    font-family: 'Google Sans';
-}
-@media screen and (max-width: 600px) {
-    body {
-        padding: 20px 12px;
-    }
 
-    .file-container {
-        padding: 12px;
-    }
 
-    .file {
-        padding: 12px;
-    }
-
-    .file-info {
-        gap: 10px;
-    }
-
-    .file-info img {
-        width: 24px;
-        height: 24px;
-    }
-}
-.file-buttons {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
 
 .share {
     width: 40px;
@@ -227,14 +191,14 @@ body{
     border: none;
     border-radius: 50%;
     background: none;
-    color: #5f6368;
+    color:var(--line2);
     font-size: 22px;
     cursor: pointer;
     transition: background-color 0.5s;
 }
 
 .share:hover {
-    background-color: #e8eaed;
+    background-color: var(--background);
 }
 
 /* Share popup */
@@ -245,33 +209,32 @@ body{
     transform: translate(-50%, -45%);
     width: 365px;
     padding: 20px;
-    background-color: white;
+    background-color: var(--card);
     border-radius: 16px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
- font-family:'Google Sans';
+    font-family:'Google Sans';
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.5s, transform 0.5s;
+    transition: opacity 0.5s, transform 0.5s, visibility 0.5s;
+    z-index:100; 
 }
 
 /* Show popup */
 .share-popup.show {
     opacity: 1;
     visibility: visible;
-    transform: translate(-50%, -40%);
+    transform: translate(-50%, -45%);
 }
 
 .share-header {
     display: flex;
     justify-content: space-between;
-     font-family:'Google Sans';
-     font-weight: 700;
     align-items: center;
 }
 
 .share-header h3 {
     font-size: 20px;
-    font-weight: 400;
+    font-weight: 500;
     font-family:'Google Sans';
 }
 
@@ -285,7 +248,6 @@ body{
 
 .copy-area {
     display: flex;
-     font-family:'Google Sans';
     gap: 10px;
     margin-top: 15px;
 }
@@ -300,36 +262,31 @@ body{
 }
 
 .copy-area button {
-    background-color: #0b57d0;
-    color: white;
+    background-color:var(--blue);
+    color:var(--card);
     border: none;
     border-radius: 20px;
     padding: 10px 14px;
     cursor: pointer;
+    transition: background-color 0.4s ease;
 }
 .copy-area button:hover {
     background-color:var(--blue-hover);
-    color: white;
-    border: none;
-    border-radius: 20px;
-    translate:(-2px);
-    padding: 10px 14px;
-    cursor: pointer;
 }
 .copy-area button:active {
     background-color:var(--line2);
-    color: white;
-    border: none;
-    border-radius: 20px;
-    translate:(-2px);
-    padding: 10px 14px;
-    cursor: pointer;
+    color: var(--card);
 }
 
 #copyMessage {
-    color: #188038;
+    color:var(--copy-message);
     font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
     font-family: 'Google Sans';
+}
+#copyMessage.show {
+    opacity: 1;
 }
 /* COPY LINK CARD */
 .copy-link-card {
@@ -446,30 +403,70 @@ body{
     opacity: 1;
 }
 
+
+
 /* MOBILE */
-@media (max-width: 500px) {
-    .copy-link-card {
-        padding: 18px;
+@media (max-width: 450px) {
+  .file-info span {
+        font-size: 12px;
     }
 
-    .copy-link-area {
+    .share-popup {
+        padding: 16px;
+    }
+
+    .copy-area {
         flex-direction: column;
-        align-items: stretch;
     }
 
-    .copy-link-area button {
+    .copy-area input,
+    .copy-area button {
         width: 100%;
     }
 }
-.notes{
-    font-family: 'Google Sans';
-    padding: 20px;
-}
-ul{
-    font-family: 'Google Sans';
-}
-.notes-panel{
-    font-family:'Google Sans';
-    padding: 20px;
-    margin: 10px;
+
+
+@media screen and (max-width: 700px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .file-container {
+        padding: 15px;
+    }
+
+    .file,
+    .file-header {
+        grid-template-columns: minmax(0, 1fr) 85px;;
+        padding: 12px 8px;
+        gap: 8px;
+    }
+    /* HIDE ELEMENTS */
+ .file-header span:nth-child(2),
+    .file-date {
+        display: none;
+    }
+
+
+    .file-info {
+        gap: 8px;
+    }
+
+    .file-info img {
+        width: 24px;
+        height: 24px;
+    }
+     .file-info span {
+        font-size: 13px;
+    }
+
+    .file-buttons {
+        gap: 2px;
+    }
+
+    .star,
+    .share {
+        width: 35px;
+        height: 35px;
+    }
 }
